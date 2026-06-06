@@ -1,32 +1,56 @@
-import java.util.ArrayList;
-
 public class Student {
-    private int roll_no;
-    private int Course_id;
-    private String Name;
 
-    public Student( String Name,int roll_no ,int Course_id){
-        this.Course_id = Course_id;
-        this.Name = Name;
-        this.roll_no = roll_no;
-        
-    }
-    public Student(String Name, int roll_no){
-        this.roll_no = roll_no;
-        this.Name = Name;
-        
+    private String name;
+    private int rollNo;
+    private int courseId;
+
+    public Student(String name, int rollNo, int courseId) {
+        this.name = name;
+        this.rollNo = rollNo;
+        this.courseId = courseId;
     }
 
-  
+    public String getName() {
+        return name;
+    }
+
+    public int getRollNo() {
+        return rollNo;
+    }
+
+    public int getCourseId() {
+        return courseId;
+    }
+
+    public void setCourseId(int courseId) {
+        this.courseId = courseId;
+    }
+
     @Override
     public String toString() {
-        // TODO Auto-generated method stub
-        StringBuilder st = new StringBuilder();
-        for(Student student:this.students){
-            st.append(student.Name);
-            st.append("/n ");
-        }
-        return st.toString();
+        return "Student{" +
+                "name='" + name + '\'' +
+                ", rollNo=" + rollNo +
+                ", courseId=" + courseId +
+                '}';
     }
 
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj)
+            return true;
+
+        if (obj == null || getClass() != obj.getClass())
+            return false;
+
+        Student other = (Student) obj;
+
+        return rollNo == other.rollNo;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(rollNo);
+    }
 }
